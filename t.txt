@@ -1,0 +1,7 @@
+INSERT INTO crops (crop_name, planting_month_start, planting_month_end, harvest_time_days) VALUES
+('Maize', 3, 5, 120),       -- Plant March–May, harvest ~4 months
+('Beans', 4, 6, 90),        -- Plant April–June, harvest ~3 months
+('Tomato', 2, 4, 100),      -- Plant Feb–April, harvest ~3.5 months
+('Sorghum', 5, 7, 150),     -- Plant May–July, harvest ~5 months
+('Potato', 1, 3, 110),      -- Plant Jan–March, harvest ~3.5 months
+('Onion', 9, 11, 120);      -- Plant Sept–Nov, harvest ~4 months

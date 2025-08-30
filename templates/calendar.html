@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Calendar for {{ month_name[current_month] }} {{ current_year }}</h2>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>
+
+    <h3>Crops Suitable for Planting This Month</h3>
+    {% if suitable_crops %}
+        <ul class="list-group mb-4">
+            {% for crop in suitable_crops %}
+                <li class="list-group-item">{{ crop[1] }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No crops are suitable for planting this month.</p>
+    {% endif %}
+
+    <h3>Planting and Harvest Events</h3>
+    <div class="calendar-grid">
+        {% set calendar_data = get_calendar_data(current_year, current_month) %}
+        {% for day in calendar_data.weeks %}
+            <div class="calendar-week">
+                {% for date_obj in day %}
+                    {% if date_obj %}
+                        <div class="calendar-day {% if date_obj.month != current_month %}other-month{% endif %}">
+                            <div class="day-number">{{ date_obj.day }}</div>
+                            {% set date_str = date_obj.strftime('%Y-%m-%d') %}
+                            {% if calendar_events[date_str] %}
+                                <ul class="list-unstyled event-list">
+                                    {% for event in calendar_events[date_str] %}
+                                        <li class="event-item">{{ event }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <div class="calendar-day empty"></div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <style>
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        .calendar-day {
+            border: 1px solid #eee;
+            padding: 10px;
+            min-height: 100px;
+            background-color: #f9f9f9;
+        }
+        .calendar-day.other-month {
+            background-color: #e9e9e9;
+            color: #aaa;
+        }
+        .day-number {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .event-list {
+            margin-top: 5px;
+            font-size: 0.85em;
+        }
+        .event-item {
+            background-color: #d1ecf1;
+            border-left: 3px solid #007bff;
+            padding: 2px 5px;
+            margin-bottom: 2px;
+        }
+    </style>
+
+{% endblock %}

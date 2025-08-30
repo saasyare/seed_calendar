@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Add New Crop</h2>
+    <form method="POST" action="{{ url_for('add_crop') }}">
+        <div class="mb-3">
+            <label for="crop_name" class="form-label">Crop Name</label>
+            <input type="text" class="form-control" id="crop_name" name="crop_name" required>
+        </div>
+        <div class="mb-3">
+            <label for="planting_month_start" class="form-label">Planting Month Start (1-12)</label>
+            <input type="number" class="form-control" id="planting_month_start" name="planting_month_start" min="1" max="12" required>
+        </div>
+        <div class="mb-3">
+            <label for="planting_month_end" class="form-label">Planting Month End (1-12)</label>
+            <input type="number" class="form-control" id="planting_month_end" name="planting_month_end" min="1" max="12" required>
+        </div>
+        <div class="mb-3">
+            <label for="harvest_time_days" class="form-label">Harvest Time (Days)</label>
+            <input type="number" class="form-control" id="harvest_time_days" name="harvest_time_days" min="1" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Crop</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}
